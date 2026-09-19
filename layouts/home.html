@@ -1,0 +1,53 @@
+{{ define "main" }}
+<div class="container">
+  <section class="hero">
+    <h1 class="hero__title">Discover mobile businesses on a live map</h1>
+    <p class="hero__subtitle">Locate Us helps you find food trucks, delivery vans, and other <strong>mobile businesses</strong> near your current location. See where they are now, open business details, and read ratings from other customers.</p>
+    <div class="hero__actions">
+      {{- if .Site.Params.appStoreURL }}
+      <a class="btn-primary" href="{{ .Site.Params.appStoreURL }}">Download on the App Store</a>
+      {{- else }}
+      <span class="btn-primary is-disabled" title="Set params.appStoreURL in hugo.toml when live">Download on the App Store</span>
+      {{- end }}
+      {{- if .Site.Params.playStoreURL }}
+      <a class="btn-primary btn-primary--muted" href="{{ .Site.Params.playStoreURL }}">Get it on Google Play</a>
+      {{- else }}
+      <span class="btn-primary btn-primary--muted is-disabled" title="Set params.playStoreURL in hugo.toml when live">Get it on Google Play</span>
+      {{- end }}
+    </div>
+    {{- if and (not .Site.Params.appStoreURL) (not .Site.Params.playStoreURL) }}
+    <p class="section__lead">Store badges will be enabled when listing URLs are set in <code>hugo.toml</code>.</p>
+    {{- end }}
+  </section>
+
+  <section class="section" aria-labelledby="features-heading">
+    <h2 id="features-heading" class="section__title">What you can do</h2>
+    <div class="card-grid card-grid--features">
+      <article class="card">
+        <h3 class="section__title" style="font-size:18px;margin-bottom:8px;">Live map &amp; nearby search</h3>
+        <p>Browse the <strong>Near me</strong> map, pick a category, and find mobile units around you.</p>
+      </article>
+      <article class="card">
+        <h3 class="section__title" style="font-size:18px;margin-bottom:8px;">Real-time tracking</h3>
+        <p>Open a shared tracking link to follow a specific unit while it is sharing location.</p>
+      </article>
+      <article class="card">
+        <h3 class="section__title" style="font-size:18px;margin-bottom:8px;">Reviews &amp; ratings</h3>
+        <p>Read reviews without signing in; sign in to write or edit your own.</p>
+      </article>
+      <article class="card">
+        <h3 class="section__title" style="font-size:18px;margin-bottom:8px;">Business management</h3>
+        <p>Owners manage profiles and units; operators share live GPS while working.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  <aside class="legal-callout">
+    <p>By using Locate Us, you agree to our <a href="{{ "terms.html" | relURL }}">Terms &amp; Conditions</a> and <a href="{{ "privacy.html" | relURL }}">Privacy Policy</a>.</p>
+  </aside>
+</div>
+{{ end }}

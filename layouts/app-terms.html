@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article class="container container--legal prose prose--legal">
+  <div class="app-preamble">
+    <h1 style="font-size:22px;margin:0 0 8px;">Locate Us — Terms &amp; Conditions</h1>
+    <p style="margin:0">By using Locate Us, creating a business, redeeming an invitation, sharing your mobile unit location, or submitting a review, you agree to these Terms &amp; Conditions.</p>
+    <ul>
+      <li><a href="{{ "privacy.html" | relURL }}">Privacy Policy</a> — how we handle your data</li>
+      <li>Full terms on the web: <a href="{{ "terms.html" | relURL }}">Terms &amp; Conditions</a> (<code>https://{{ .Site.Params.domain }}/terms.html</code> when using a custom domain)</li>
+    </ul>
+    <p style="margin:12px 0 0">If you do not agree, do not use the Service and sign out in the app menu.</p>
+  </div>
+  <div class="legal-meta">
+    <p><strong>Last updated:</strong> <span class="placeholder-token">{{ .Site.Params.effectiveDate }}</span></p>
+    <p><strong>Operator:</strong> <span class="placeholder-token">{{ .Site.Params.legalEntity }}</span></p>
+    <p>Contact: <a href="mailto:{{ .Site.Params.contactEmail }}"><span class="placeholder-token">{{ .Site.Params.contactEmail }}</span></a></p>
+  </div>
+  {{- with site.GetPage "terms.md" }}
+    {{ .Content }}
+  {{- else }}
+    <p><em>Terms content missing — ensure <code>content/terms.md</code> exists.</em></p>
+  {{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="container container--legal prose prose--legal">
+  <h1>{{ .Title }}</h1>
+  <div class="legal-meta">
+    <p><strong>Last updated:</strong> <span class="placeholder-token">{{ .Site.Params.effectiveDate }}</span></p>
+    <p><strong>Operator:</strong> <span class="placeholder-token">{{ .Site.Params.legalEntity }}</span></p>
+    <p>Contact: <a href="mailto:{{ .Site.Params.contactEmail }}"><span class="placeholder-token">{{ .Site.Params.contactEmail }}</span></a></p>
+    {{- with .Params.legalSeeAlso }}
+    <p>{{ . | safeHTML }}</p>
+    {{- end }}
+  </div>
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,0 +1,42 @@
+{{ define "main" }}
+<div class="container">
+  <h1 class="hero__title">Open tracking in Locate Us</h1>
+  <p class="hero__subtitle" id="track-description">This link should open the Locate Us app to follow a mobile unit’s live location.</p>
+  <p class="notice" id="unit-notice" hidden></p>
+  <div class="track-actions">
+    <a class="btn-primary" id="open-app" href="#">Open in Locate Us</a>
+    <a class="btn-primary btn-primary--muted" href="{{ "/" | relURL }}">Learn about Locate Us</a>
+  </div>
+  <p class="prose" style="margin-top:32px;font-size:14px;color:var(--md-on-surface-variant)">
+    If the app does not open automatically, install Locate Us from the App Store or Google Play (when available), then try again.
+  </p>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var unitId = params.get("mobile_unit_id") || params.get("mobileUnitId");
+    var openLink = document.getElementById("open-app");
+    var notice = document.getElementById("unit-notice");
+    var homeUrl = {{ "/" | relURL | jsonify }};
+
+    if (unitId) {
+      notice.hidden = false;
+      notice.textContent = "Mobile unit ID: " + unitId;
+      openLink.href = "locateus://track?mobile_unit_id=" + encodeURIComponent(unitId);
+      openLink.addEventListener("click", function () {
+        setTimeout(function () {
+          window.location.href = homeUrl;
+        }, 2500);
+      });
+    } else {
+      openLink.classList.add("is-disabled");
+      openLink.href = "#";
+      notice.hidden = false;
+      notice.textContent = "Missing mobile_unit_id in the link. Ask the business to share a valid tracking URL.";
+    }
+  })();
+</script>
+{{ end }}
