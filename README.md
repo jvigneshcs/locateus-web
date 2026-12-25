@@ -1,20 +1,32 @@
 # Locate Us — Web
 
-Public website for the **Locate Us** mobile app, built with **[Hugo](https://gohugo.io/)** and deployed to **GitHub Pages** via GitHub Actions.
+Static public website for the **Locate Us** mobile app: consumer home, guides, Privacy, Terms, in-app Terms, and tracking landing pages.
 
-## Quick links
+## Deploy
 
-| Topic | Location |
-|-------|----------|
-| **Deploy to GitHub Pages** | [docs/GITHUB_PAGES_DEPLOYMENT.md](docs/GITHUB_PAGES_DEPLOYMENT.md) |
-| Site content | [`content/`](content/) |
-| Templates & theme | [`layouts/`](layouts/), [`static/assets/css/theme.css`](static/assets/css/theme.css) |
-| Config & placeholders | [`hugo.toml`](hugo.toml) |
+See **[docs/GITHUB_PAGES_DEPLOYMENT.md](docs/GITHUB_PAGES_DEPLOYMENT.md)** — publish the [`site/`](site/) folder via **GitHub Actions**.
 
-## Local preview
+## Develop locally
 
 ```bash
-hugo server
+cd site && python3 -m http.server 8080
 ```
 
-Requires [Hugo installed](https://gohugo.io/installation/). Replace placeholders in `hugo.toml` and legal Markdown before App Store / Play submission.
+Features: responsive layout, **Light / Dark / Auto** theme ([`site/assets/js/theme.js`](site/assets/js/theme.js)).
+
+Regenerate pages after legal fragment changes:
+
+```bash
+python3 scripts/build-site.py
+```
+
+## Content sources
+
+| Folder | Role |
+|--------|------|
+| [`site/`](site/) | Published HTML & assets |
+| [`website/`](website/) | Site plan, screenshot list, Markdown drafts |
+| [`input-docs/`](input-docs/) | Legal brief & theming guide |
+| [`docs/`](docs/) | Deployment documentation only |
+
+Replace `[LEGAL_ENTITY]`, `[CONTACT_EMAIL]`, `[EFFECTIVE_DATE]`, `[DOMAIN]`, etc. before store submission.

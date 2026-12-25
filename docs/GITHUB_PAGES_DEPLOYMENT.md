@@ -1,168 +1,127 @@
-# Deploy Locate Us on GitHub Pages (Hugo)
+# Deploy Locate Us on GitHub Pages (static site)
 
-The public site is **not** hand-written HTML in this folder. It is built with **[Hugo](https://gohugo.io/)** from the repository root and deployed with **GitHub Actions**. The **`docs/`** folder holds **this deployment guide only** (not the live site).
+The live site is **plain HTML/CSS/JS** in [`site/`](../site/). GitHub Actions uploads that folder to Pages. The **`docs/`** folder contains **only this guide**.
 
-| Location | Purpose |
-|----------|---------|
-| [`content/`](../content/) | Page Markdown (privacy, terms, guides, home) |
-| [`layouts/`](../layouts/) | HTML templates (theme, legal, in-app Terms, track) |
-| [`static/`](../static/) | CSS, JS, logo, screenshots, `robots.txt` |
-| [`hugo.toml`](../hugo.toml) | Site config, placeholders, menus, `uglyURLs` |
-| [`.github/workflows/hugo-pages.yml`](../.github/workflows/hugo-pages.yml) | Build & deploy on push to `main` |
-| [`website/content/`](../website/content/) | Optional authoring copies; keep in sync with `content/` when editing there |
+| Path | Purpose |
+|------|---------|
+| [`site/`](../site/) | Published pages and assets |
+| [`site/assets/css/theme.css`](../site/assets/css/theme.css) | Material 3 tokens, header/footer |
+| [`site/assets/css/marketing.css`](../site/assets/css/marketing.css) | Home hero, feature bands, audience cards |
+| [`site/assets/css/doc.css`](../site/assets/css/doc.css) | Help/guides/legal layout, TOC, breadcrumbs |
+| [`site/DESIGN.md`](../site/DESIGN.md) | Layout types and regen notes |
+| [`site/assets/js/theme.js`](../site/assets/js/theme.js) | Theme cycle button (Light / Dark / Auto) |
+| [`site/help.html`](../site/help.html) | Help hub + consumer how-to steps |
+| [`site/_fragments/`](../site/_fragments/) | Legal HTML bodies (privacy, terms) |
+| [`scripts/build-site.py`](../scripts/build-site.py) | Regenerate HTML after editing fragments or script templates |
+| [`website/content/`](../website/content/) | Optional Markdown drafts for copy updates |
 
-Planning and theming references: [website/SITE_PLAN.md](../website/SITE_PLAN.md), [input-docs/GITHUB_PAGES_THEMING_GUIDE.md](../input-docs/GITHUB_PAGES_THEMING_GUIDE.md).
-
----
-
-## 1. Why Hugo (vs plain HTML in `/docs`)
-
-GitHub Pages **does not run Hugo** when you select “Deploy from branch → `/docs`”. That mode only serves static files. A Hugo site needs either:
-
-1. **GitHub Actions** (recommended here): workflow runs `hugo`, uploads `public/`, deploys to Pages, or  
-2. **Manual build**: run `hugo` locally and commit `public/` somewhere (not used in this repo).
-
-This repository uses **(1)** so `docs/` stays documentation-only and the site source lives at the repo root.
-
-**Stable store URLs** are preserved via `uglyURLs = true` in `hugo.toml` (e.g. `/privacy.html`, `/terms.html`).
+Planning: [website/SITE_PLAN.md](../website/SITE_PLAN.md), [input-docs/GITHUB_PAGES_THEMING_GUIDE.md](../input-docs/GITHUB_PAGES_THEMING_GUIDE.md).
 
 ---
 
-## 2. One-time GitHub setup
+## 1. Enable GitHub Pages
 
-1. Push the repo to GitHub (e.g. `YOUR_USER/locateus-web`).
-2. **Settings → Pages → Build and deployment**
-   - **Source:** **GitHub Actions** (not “Deploy from a branch /docs”).
-3. Push to **`main`** (or run the workflow manually). The workflow [`.github/workflows/hugo-pages.yml`](../.github/workflows/hugo-pages.yml) will:
-   - Install Hugo **0.139.4**
-   - Run `hugo --minify` with the correct `baseURL` from GitHub Pages
-   - Deploy the `public/` output
+1. Push the repo to GitHub.
+2. **Settings → Pages → Build and deployment → Source:** **GitHub Actions**.
+3. Push to **`main`** (or run **Deploy static site to GitHub Pages** manually).
 
-**Project site URL:**
+Workflow: [`.github/workflows/pages-static.yml`](../.github/workflows/pages-static.yml) — uploads `./site` with no build step on CI.
+
+**Project URL:**
 
 ```text
-https://YOUR_GITHUB_USERNAME.github.io/locateus-web/
+https://YOUR_USERNAME.github.io/REPO_NAME/
 ```
 
-**Verify:**
-
-- `…/index.html` — home  
-- `…/privacy.html` — Privacy Policy  
-- `…/terms.html` — Terms  
-- `…/app/terms.html` — in-app Terms (includes shared body from `content/terms.md`)  
-- `…/track/?mobile_unit_id=…` — tracking fallback  
+**Stable store paths:** `/privacy.html`, `/terms.html`, `/app/terms.html`, `/help.html`, `/guide/business-owner.html`, `/guide/operator.html`, `/track/`.
 
 ---
 
-## 3. Local development
+## 2. Theme (light / dark / auto)
 
-Install Hugo: [https://gohugo.io/installation/](https://gohugo.io/installation/) (extended edition not required for this site).
+- **Header control:** one **theme cycle** button (☀ / ☾ / ◐) on each page; track uses minimal header.
+- **Fonts:** Fraunces for marketing display headlines (Google Fonts); system font for body.
+- **Storage:** `localStorage` key `locateus-theme` → `light` | `dark` | `system` (`system` = follow OS).
+- **No flash:** inline script in `<head>` sets `data-theme` before CSS loads.
+- **CSS:** `html[data-theme="light"]` and `html[data-theme="dark"]` in `theme.css`.
+
+Test: pick Dark, reload, confirm background stays dark; switch to Auto and change OS appearance.
+
+---
+
+## 3. Local preview
 
 ```bash
-# From repository root
-hugo server --disableFastRender
+cd site
+python3 -m http.server 8080
 ```
 
-Open `http://localhost:1313/`. For a production-like build:
+Open `http://localhost:8080/`. Resize the window (320px–1440px) to check layout.
+
+### Regenerate HTML (optional)
+
+After editing `site/_fragments/*-body.html` or templates inside `scripts/build-site.py`:
 
 ```bash
-hugo --minify
-# Output in ./public/ (gitignored)
+python3 scripts/build-site.py
 ```
 
-Set `baseURL` in `hugo.toml` for local preview, or override:
-
-```bash
-hugo server --baseURL http://localhost:1313/
-```
+Commit updated `site/*.html`.
 
 ---
 
-## 4. Configuration & placeholders
+## 4. Before go-live
 
-Edit **[`hugo.toml`](../hugo.toml)** `[params]` before App Store / Play submission:
+Replace placeholders in HTML and [`site/site-config.js`](../site/site-config.js):
 
-| Param | Purpose |
-|-------|---------|
-| `legalEntity` | Operator name in footer and legal pages |
-| `contactEmail` | Support / privacy contact |
-| `effectiveDate` | “Last updated” on Privacy & Terms |
-| `postalAddress` | Optional postal address in legal contact sections |
-| `domain` | Custom domain (e.g. `locateus.app`) for app deep links |
-| `appStoreURL` / `playStoreURL` | Enable home page store buttons when live |
+| Token | Use |
+|-------|-----|
+| `[LEGAL_ENTITY]` | Footer, legal pages |
+| `[CONTACT_EMAIL]` | Contact links |
+| `[EFFECTIVE_DATE]` | Privacy & Terms headers |
+| `[POSTAL_ADDRESS]` | Legal contact (optional) |
+| `[DOMAIN]` | HTTPS links for app / operator guide |
 
-Legal Markdown under `content/` may still contain tokens like `[LEGAL_ENTITY]` in the body text; replace those in **`content/privacy.md`**, **`content/terms.md`**, and guides, or align wording to use `hugo.toml` params via template edits.
+Add screenshots under `site/assets/images/screenshots/light/` and `dark/` ([website/SCREENSHOTS.md](../website/SCREENSHOTS.md)).
 
-**Custom domain:** GitHub **Settings → Pages → Custom domain**, DNS as instructed, then **Enforce HTTPS**. Update `baseURL` in `hugo.toml` (or rely on CI `baseURL` from Actions for github.io; for custom domain you may set `baseURL = "https://your-domain/"` and rebuild).
-
----
-
-## 5. Content workflow
-
-| Page | Hugo source | Layout |
-|------|-------------|--------|
-| Home | `content/_index.md` | `home` |
-| Privacy | `content/privacy.md` | `legal` |
-| Terms | `content/terms.md` | `legal` |
-| In-app Terms | `content/app/terms.md` | `app-terms` (reuses Terms body) |
-| Business guide | `content/guide/business-owner.md` | `_default/single` |
-| Operator guide | `content/guide/operator.md` | `_default/single` |
-| Track landing | `content/track/_index.md` | `track` |
-
-**Sync rule:** When Terms change, update `content/terms.md` only for legal text; `app/terms` layout pulls the same body automatically. Keep [`website/content/`](../website/content/) aligned if you use it as a drafting area.
-
-**Screenshots:** Add PNGs under `static/assets/images/screenshots/light/` and `dark/` ([website/SCREENSHOTS.md](../website/SCREENSHOTS.md)). Reference them in Markdown as `/assets/images/screenshots/...`.
-
-After edits: commit and push to `main`; Actions redeploys in a few minutes.
+Enable App Store / Play buttons by replacing disabled spans in `index.html` (or extend `build-site.py` / `site-config.js`).
 
 ---
 
-## 6. App Store & Google Play URLs
+## 5. Custom domain
 
-| Console | Field | Example |
-|---------|-------|---------|
-| App Store Connect | Privacy Policy URL | `https://…/privacy.html` |
-| Google Play | Privacy policy | `https://…/privacy.html` |
-| Both | Terms (if required) | `https://…/terms.html` |
-
-In the Flutter app:
-
-- Privacy: `https://[DOMAIN]/privacy.html`
-- In-app Terms: `https://[DOMAIN]/app/terms.html`
+**Settings → Pages → Custom domain**, configure DNS, **Enforce HTTPS**. Use the same paths on your domain (`https://your-domain/privacy.html`, etc.).
 
 ---
 
-## 7. Repository layout (reference)
+## 6. App Store & Play
+
+| Field | URL |
+|-------|-----|
+| Privacy Policy | `https://…/privacy.html` |
+| Terms | `https://…/terms.html` |
+
+In-app: `https://[DOMAIN]/app/terms.html`, `https://[DOMAIN]/privacy.html`.
+
+---
+
+## 7. Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| Old Hugo site still showing | Pages source must be **GitHub Actions**, not branch `/docs` |
+| Theme resets | Check browser allows `localStorage` |
+| Broken images | Add PNGs under `site/assets/images/screenshots/` |
+| Legal text out of sync | Edit `site/_fragments/terms-body.html` and `privacy-body.html`, run `build-site.py` |
+
+---
+
+## 8. Repo layout
 
 ```text
-locateus-web/
-├── hugo.toml
-├── content/              # Site pages (Markdown)
-├── layouts/              # Hugo templates
-├── static/               # assets/, robots.txt
-├── public/               # Generated (gitignored; CI output)
-├── .github/workflows/hugo-pages.yml
-├── docs/
-│   └── GITHUB_PAGES_DEPLOYMENT.md   ← this file only
-├── website/              # Plans & optional Markdown drafts
-└── input-docs/           # Theming & legal briefs
+site/                 ← deployed to Pages
+docs/
+  GITHUB_PAGES_DEPLOYMENT.md
+scripts/build-site.py
+website/              ← plans & drafts
 ```
-
----
-
-## 8. Troubleshooting
-
-| Issue | What to check |
-|-------|----------------|
-| Workflow fails | **Actions** tab → logs; Hugo version, syntax errors in content/front matter |
-| Pages still show old `/docs` static site | Pages source must be **GitHub Actions**, not branch `/docs` |
-| 404 on `/privacy.html` | Confirm `uglyURLs = true` and workflow succeeded |
-| CSS missing | Files must live under `static/assets/` → served as `/assets/` |
-| In-app Terms empty | Ensure `content/terms.md` exists; layout uses `site.GetPage "terms.md"` |
-| Menu links wrong on project site | CI sets `baseURL`; local `hugo server` uses `hugo.toml` `baseURL` |
-
----
-
-## 9. Migrating from the previous plain-HTML `/docs` site
-
-The old approach (HTML directly in `docs/`) was replaced by Hugo at the repo root. **Do not** re-enable “Deploy from branch → `/docs`” unless you intentionally copy a static build into `docs/` again (not recommended). Use **GitHub Actions** as described above.
