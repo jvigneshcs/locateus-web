@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var m=localStorage.getItem("locateus-theme")||"system";var d=m==="dark"||(m==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",d);document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open tracking in Locate Us.">
+  <title>Open tracking — Locate Us</title>
+  <link rel="icon" href="../assets/images/logo.png" type="image/svg+xml">
+  
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/doc.css">
+  </head>
+<body class="page-minimal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="../index.html">
+        <img class="site-header__logo" src="../assets/images/logo.png" width="36" height="36" alt="">
+        Locate Us
+      </a>
+      <div class="site-header__controls"><button type="button" class="theme-cycle" data-theme-cycle aria-label="Theme: match system. Click to switch.">
+          <span class="theme-cycle__icon" aria-hidden="true">◐</span>
+        </button></div>
+    </div>
+  </header>
+  <main id="main">
+  
+    <div class="track-card">
+      <h1 class="hero__title" style="font-size:1.5rem">Open tracking in Locate Us</h1>
+      <p class="hero__subtitle">This link should open the app to follow a mobile unit's live location.</p>
+      <p class="notice" id="unit-notice" hidden></p>
+      <div class="track-actions">
+        <a class="btn-primary" id="open-app" href="#">Open in Locate Us</a>
+        <a class="btn-primary btn-primary--muted" href="../index.html">Learn about Locate Us</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 <span class="placeholder-token">[LEGAL_ENTITY]</span>. All rights reserved.</p>
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__col-title">Legal</p>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms &amp; Conditions</a>
+          <a href="../app/terms.html">App Terms</a>
+          <a href="mailto:[CONTACT_EMAIL]">Contact</a>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Help</p>
+          <a href="../help.html">Help center</a>
+          <a href="../guide/business-owner.html">Business owners</a>
+          <a href="../guide/operator.html">Operators</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/header.js" defer></script>
+  <script src="../assets/js/theme.js" defer></script>
+  <script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var unitId = params.get("mobile_unit_id") || params.get("mobileUnitId");
+    var openLink = document.getElementById("open-app");
+    var notice = document.getElementById("unit-notice");
+    if (unitId) {
+      notice.hidden = false;
+      notice.textContent = "Mobile unit ID: " + unitId;
+      openLink.href = "locateus://track?mobile_unit_id=" + encodeURIComponent(unitId);
+    } else {
+      openLink.classList.add("is-disabled");
+      notice.hidden = false;
+      notice.textContent = "Missing mobile_unit_id in the link.";
+    }
+  })();
+</script>
+</body>
+</html>

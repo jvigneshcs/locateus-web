@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var m=localStorage.getItem("locateus-theme")||"system";var d=m==="dark"||(m==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",d);document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Help center for Locate Us.">
+  <title>Help — Locate Us</title>
+  <link rel="icon" href="assets/images/logo.png" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/marketing.css">
+  <link rel="stylesheet" href="assets/css/doc.css">
+  </head>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="index.html">
+        <img class="site-header__logo" src="assets/images/logo.png" width="36" height="36" alt="">
+        Locate Us
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="help.html" aria-current="page">Help</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+      </nav>
+      <div class="site-header__controls">
+        <button type="button" class="theme-cycle" data-theme-cycle aria-label="Theme: match system. Click to switch.">
+          <span class="theme-cycle__icon" aria-hidden="true">◐</span>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+  <div class="doc-layout doc-layout--with-toc">
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-toc__title">On this page</p>
+        <ul><li><a href="#consumer">How to use</a></li></ul>
+      </aside>
+      <div class="doc-content prose">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="breadcrumb__sep" aria-hidden="true">›</span> <span>Help</span></nav>
+        <h1>Help center</h1>
+        <p class="doc-lead">Guides for consumers, business owners, and mobile unit operators.</p>
+        <div class="help-hub-grid">
+          <article class="help-card"><h2>Consumers</h2><p>Map search, reviews, tracking links.</p><a href="#consumer">How to use the app ↓</a></article>
+          <article class="help-card"><h2>Business owners</h2><p>Onboard, units, invitations.</p><a href="guide/business-owner.html">Open guide →</a></article>
+          <article class="help-card"><h2>Operators</h2><p>Share live location and tracking links.</p><a href="guide/operator.html">Open guide →</a></article>
+        </div>
+        <h2 id="consumer">How to use Locate Us</h2>
+        <ol class="steps">
+          <li><h3>Open the map</h3><p>Launch Locate Us to land on <strong>Near me</strong>.</p>
+            <figure class="screenshot"><img class="theme-screenshot" src="assets/images/screenshots/light/01-map-near-me.png" data-src-light="assets/images/screenshots/light/01-map-near-me.png" data-src-dark="assets/images/screenshots/dark/01-map-near-me.png" alt="Near me map" loading="lazy"></figure>
+          </li>
+          <li><h3>Search by category</h3><p>Tap the search bar, choose a category, and search your area.</p>
+            <figure class="screenshot"><img class="theme-screenshot" src="assets/images/screenshots/light/02-search-category.png" data-src-light="assets/images/screenshots/light/02-search-category.png" data-src-dark="assets/images/screenshots/dark/02-search-category.png" alt="Category search" loading="lazy"></figure>
+          </li>
+          <li><h3>Pick a unit &amp; view details</h3>
+            <figure class="screenshot"><img class="theme-screenshot" src="assets/images/screenshots/light/03-search-results.png" data-src-light="assets/images/screenshots/light/03-search-results.png" data-src-dark="assets/images/screenshots/dark/03-search-results.png" alt="Search results" loading="lazy"></figure>
+            <figure class="screenshot"><img class="theme-screenshot" src="assets/images/screenshots/light/05-business-tabs.png" data-src-light="assets/images/screenshots/light/05-business-tabs.png" data-src-dark="assets/images/screenshots/dark/05-business-tabs.png" alt="Business tabs" loading="lazy"></figure>
+            <figure class="screenshot"><img class="theme-screenshot" src="assets/images/screenshots/light/06-business-info.png" data-src-light="assets/images/screenshots/light/06-business-info.png" data-src-dark="assets/images/screenshots/dark/06-business-info.png" alt="Business info" loading="lazy"></figure>
+          </li>
+        </ol>
+        <p>Location is used <strong>while you use the app</strong>. Questions? <span class="placeholder-token">[CONTACT_EMAIL]</span></p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 <span class="placeholder-token">[LEGAL_ENTITY]</span>. All rights reserved.</p>
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__col-title">Legal</p>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="app/terms.html">App Terms</a>
+          <a href="mailto:[CONTACT_EMAIL]">Contact</a>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Help</p>
+          <a href="help.html">Help center</a>
+          <a href="guide/business-owner.html">Business owners</a>
+          <a href="guide/operator.html">Operators</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/header.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  
+</body>
+</html>

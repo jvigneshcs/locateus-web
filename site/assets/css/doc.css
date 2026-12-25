@@ -1,0 +1,126 @@
+/* Doc layout — guides, legal, help consumer steps */
+
+.page-doc main {
+  padding: 2rem 0 4rem;
+}
+
+.breadcrumb {
+  font-size: 0.8125rem;
+  color: var(--md-on-surface-variant);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.breadcrumb a {
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--md-primary);
+  text-decoration: underline;
+}
+
+.breadcrumb__sep {
+  opacity: 0.5;
+}
+
+.doc-layout {
+  display: grid;
+  gap: 2rem;
+  max-width: var(--max-marketing-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-page-x);
+}
+
+@media (min-width: 600px) {
+  .doc-layout {
+    padding: 0 var(--spacing-page-x-wide);
+  }
+}
+
+@media (min-width: 1024px) {
+  .doc-layout--with-toc {
+    grid-template-columns: 200px minmax(0, 720px);
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+.doc-toc {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .doc-toc {
+    display: block;
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    font-size: 0.8125rem;
+  }
+}
+
+.doc-toc__title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-on-surface-variant);
+  margin: 0 0 0.75rem;
+}
+
+.doc-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.doc-toc li {
+  margin-bottom: 0.35rem;
+}
+
+.doc-toc a {
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  text-decoration: none;
+  display: block;
+  padding: 0.2rem 0;
+}
+
+.doc-toc a:hover {
+  color: var(--md-primary);
+}
+
+.doc-toc li ul {
+  padding-left: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.doc-content h1 {
+  font-size: clamp(1.75rem, 3vw, 2.125rem);
+  font-weight: 500;
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+}
+
+.doc-content .doc-lead {
+  font-size: 1.0625rem;
+  color: var(--md-on-surface-variant);
+  margin: 0 0 2rem;
+  max-width: 40rem;
+}
+
+.track-card {
+  max-width: 420px;
+  margin: 2rem auto;
+  padding: 2rem;
+  text-align: center;
+  background: var(--md-surface-container-lowest);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--md-outline-variant);
+}
