@@ -19,13 +19,21 @@ Planning: [website/SITE_PLAN.md](../website/SITE_PLAN.md), [input-docs/GITHUB_PA
 
 ---
 
-## 1. Enable GitHub Pages
+## 1. Enable GitHub Pages (required once)
 
-1. Push the repo to GitHub.
-2. **Settings → Pages → Build and deployment → Source:** **GitHub Actions**.
-3. Push to **`main`** (or run **Deploy static site to GitHub Pages** manually).
+The deploy workflow calls the Pages API during **Setup Pages**. If Pages is not enabled, you will see:
 
-Workflow: [`.github/workflows/pages-static.yml`](../.github/workflows/pages-static.yml) — uploads `./site` with no build step on CI.
+`Get Pages site failed` / `Not Found` on `actions/configure-pages`.
+
+1. Push the repo to GitHub (workflow file on `main`).
+2. Open the repo on GitHub: **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions** (not “Deploy from a branch”).
+4. Save if prompted. You do not need to pick a branch or `/docs` folder for this repo.
+5. Run the workflow: push to **`main`** or **Actions → Deploy static site to GitHub Pages → Run workflow**.
+
+First successful run may create the **`github-pages` environment** (approve if your org requires reviewers).
+
+Workflow: [`.github/workflows/pages-static.yml`](../.github/workflows/pages-static.yml) — uploads `./site` with no build step on CI. Action versions use Node 24 runners (`configure-pages@v6`, etc.).
 
 **Project URL:**
 
@@ -84,7 +92,9 @@ Replace placeholders in HTML and [`site/site-config.js`](../site/site-config.js)
 
 Add screenshots under `site/assets/images/screenshots/light/` and `dark/` ([website/SCREENSHOTS.md](../website/SCREENSHOTS.md)).
 
-Enable App Store / Play buttons by replacing disabled spans in `index.html` (or extend `build-site.py` / `site-config.js`).
+Store badges are the **official** SVGs in [`site/assets/images/badges/`](../site/assets/images/badges/) (copied from [Apple App Store marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/) US black/white lockups and [Google Play badge assets](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/) EN-US full color). See [`badges/README.md`](../site/assets/images/badges/README.md) for filenames. Set live listing URLs in [`site/site-config.js`](../site/site-config.js) (`appStoreURL`, `playStoreURL`); [`store-links.js`](../site/assets/js/store-links.js) enables the links. Header **Download** scrolls to the nearest off-screen badge row.
+
+Optional: keep Apple’s multi-locale zip outside the repo; only `site/assets/images/badges/*.svg` is deployed.
 
 ---
 
@@ -109,6 +119,8 @@ In-app: `https://[DOMAIN]/app/terms.html`, `https://[DOMAIN]/privacy.html`.
 
 | Issue | Fix |
 |-------|-----|
+| `Get Pages site failed` / `Not Found` on deploy | **Settings → Pages → Source** must be **GitHub Actions**. Enable Pages on the repo (public repos: free; private: GitHub Pro or equivalent for Pages). Re-run the workflow after saving. |
+| Node.js 20 deprecation on checkout/configure-pages | Upgrade workflow to current action majors (`checkout@v5`, `configure-pages@v6`, `upload-pages-artifact@v4`, `deploy-pages@v5`) — see `pages-static.yml`. |
 | Old Hugo site still showing | Pages source must be **GitHub Actions**, not branch `/docs` |
 | Theme resets | Check browser allows `localStorage` |
 | Broken images | Add PNGs under `site/assets/images/screenshots/` |

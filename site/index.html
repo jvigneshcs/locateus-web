@@ -43,9 +43,13 @@
           <p class="hero-split__eyebrow">Mobile businesses, live on the map</p>
           <h1 class="display-title">See who's nearby right now</h1>
           <p class="hero-split__lead">Find food trucks, vans, and pop-ups near you. Follow a shared link to track a unit in real time.</p>
-          <div class="store-row" id="download">
-        <span class="store-badge is-disabled" title="Add App Store URL when live">App Store</span>
-        <span class="store-badge store-badge--play is-disabled" title="Add Play Store URL when live">Google Play</span>
+          <div class="store-row" data-store-row>
+        <a class="store-link store-link--disabled" data-store="app-store" href="#" aria-disabled="true">
+          <img class="store-badge-img theme-screenshot" src="assets/images/badges/app-store-black.svg" data-src-light="assets/images/badges/app-store-black.svg" data-src-dark="assets/images/badges/app-store-white.svg" alt="Download on the App Store" width="120" height="40" loading="lazy">
+        </a>
+        <a class="store-link store-link--disabled" data-store="google-play" href="#" aria-disabled="true">
+          <img class="store-badge-img" src="assets/images/badges/google-play.svg" alt="Get it on Google Play" width="135" height="40" loading="lazy">
+        </a>
       </div>
         </div>
         <div class="hero-split__visual">
@@ -108,9 +112,13 @@
     <section class="section--band section--band--lowest cta-band">
       <div class="container--marketing">
         <h2 class="display-title">Get Locate Us</h2>
-        <div class="store-row" id="download">
-        <span class="store-badge is-disabled" title="Add App Store URL when live">App Store</span>
-        <span class="store-badge store-badge--play is-disabled" title="Add Play Store URL when live">Google Play</span>
+        <div class="store-row" data-store-row>
+        <a class="store-link store-link--disabled" data-store="app-store" href="#" aria-disabled="true">
+          <img class="store-badge-img theme-screenshot" src="assets/images/badges/app-store-black.svg" data-src-light="assets/images/badges/app-store-black.svg" data-src-dark="assets/images/badges/app-store-white.svg" alt="Download on the App Store" width="120" height="40" loading="lazy">
+        </a>
+        <a class="store-link store-link--disabled" data-store="google-play" href="#" aria-disabled="true">
+          <img class="store-badge-img" src="assets/images/badges/google-play.svg" alt="Get it on Google Play" width="135" height="40" loading="lazy">
+        </a>
       </div>
       </div>
     </section>
@@ -138,6 +146,10 @@
   <script src="assets/js/header.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/theme.js" defer></script>
+  <script src="site-config.js" defer></script>
+  <script src="assets/js/store-links.js" defer></script>
+  <script src="assets/js/marketing-motion.js" defer></script>
+  
   
 </body>
 </html>

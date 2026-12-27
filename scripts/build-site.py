@@ -112,13 +112,22 @@ def shell(
         css += f'<link rel="stylesheet" href="{p}assets/css/doc.css">\n  '
     font = FONT_LINK if include_display_font else ""
 
+    marketing_scripts = ""
+    if layout == "marketing":
+        marketing_scripts = (
+            f'<script src="{p}site-config.js" defer></script>\n  '
+            f'<script src="{p}assets/js/store-links.js" defer></script>\n  '
+            f'<script src="{p}assets/js/marketing-motion.js" defer></script>\n  '
+        )
+
     if minimal_header:
         scripts = f'<script src="{p}assets/js/header.js" defer></script>\n  <script src="{p}assets/js/theme.js" defer></script>'
     else:
         scripts = (
             f'<script src="{p}assets/js/header.js" defer></script>\n  '
             f'<script src="{p}assets/js/nav.js" defer></script>\n  '
-            f'<script src="{p}assets/js/theme.js" defer></script>'
+            f'<script src="{p}assets/js/theme.js" defer></script>\n  '
+            f"{marketing_scripts}"
         )
 
     page_title = f"{title} — Locate Us" if title != "Home" else "Locate Us — Find mobile businesses near you"
@@ -185,11 +194,18 @@ def doc_wrap(breadcrumb: str, toc: str, content: str, legal: bool = False) -> st
     </div>"""
 
 
-def store_badges_html(disabled: bool = True) -> str:
-    dis = " is-disabled" if disabled else ""
-    return f"""<div class="store-row" id="download">
-        <span class="store-badge{dis}" title="Add App Store URL when live">App Store</span>
-        <span class="store-badge store-badge--play{dis}" title="Add Play Store URL when live">Google Play</span>
+def store_badges_html(depth: int) -> str:
+    b = f"{prefix_for(depth)}assets/images/badges"
+    app_light = f"{b}/app-store-black.svg"
+    app_dark = f"{b}/app-store-white.svg"
+    play = f"{b}/google-play.svg"
+    return f"""<div class="store-row" data-store-row>
+        <a class="store-link store-link--disabled" data-store="app-store" href="#" aria-disabled="true">
+          <img class="store-badge-img theme-screenshot" src="{app_light}" data-src-light="{app_light}" data-src-dark="{app_dark}" alt="Download on the App Store" width="120" height="40" loading="lazy">
+        </a>
+        <a class="store-link store-link--disabled" data-store="google-play" href="#" aria-disabled="true">
+          <img class="store-badge-img" src="{play}" alt="Get it on Google Play" width="135" height="40" loading="lazy">
+        </a>
       </div>"""
 
 
@@ -232,7 +248,7 @@ def phone_img(depth: int, file: str, alt: str, eager: bool = False) -> str:
 
 def home_main(depth: int) -> str:
     p = prefix_for(depth)
-    badges = store_badges_html()
+    badges = store_badges_html(depth)
     return f"""
     <section class="section--band section--band--surface">
       <div class="container--marketing hero-split">
@@ -365,7 +381,7 @@ def guide_body_bo(depth: int) -> str:
           <li><h3 id="onboard">Onboard your business</h3><p>Complete the form and accept Terms &amp; Privacy.</p>
             {screenshot_figure(shots, "bo-02-onboard-business.png", "Onboard business")}</li>
           <li><h3 id="units">Manage units &amp; invite operators</h3>
-            {screenshot_figure(shots, "bo-06-invitation.png", "Invitation code")}</li>
+            {screenshot_figure(shots, "bo-03-invitation.png", "Invitation code")}</li>
         </ol>
         <p><a href="{p}terms.html">Terms</a> · Support: <span class="placeholder-token">[CONTACT_EMAIL]</span></p>"""
 
@@ -380,7 +396,7 @@ def guide_body_op(depth: int) -> str:
           <li><h3 id="redeem">Redeem invitation</h3>
             {screenshot_figure(shots, "op-01-redeem.png", "Redeem invitation")}</li>
           <li><h3 id="start-sharing">Start sharing</h3>
-            {screenshot_figure(shots, "op-03-start-sharing.png", "Start sharing location")}</li>
+            {screenshot_figure(shots, "op-02-start-sharing.png", "Start sharing location")}</li>
           <li><h3 id="sharing-active">Sharing active</h3>
             {screenshot_figure(shots, "op-04-sharing-active.png", "Sharing active")}</li>
         </ol>

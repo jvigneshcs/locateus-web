@@ -17,6 +17,7 @@
   --breakpoint-wide: 1200px;
 
   --font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --header-height: 72px;
 }
 
 html[data-theme="light"] {

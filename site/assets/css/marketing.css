@@ -111,7 +111,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-split__visual {
+  .hero-split__copy {
     animation: hero-in 0.7s ease-out both;
   }
 }
@@ -137,6 +137,25 @@
   box-shadow:
     0 24px 48px color-mix(in srgb, var(--md-on-surface) 12%, transparent),
     0 0 0 1px color-mix(in srgb, var(--md-outline) 15%, transparent);
+  transform: scale(0.94);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Scroll-linked scale: marketing-motion.js sets transform each frame (no CSS transition). */
+.phone-frame--scroll {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-frame {
+    transform: none;
+    will-change: auto;
+  }
+
+  .phone-frame--scroll {
+    transition: none;
+  }
 }
 
 .phone-frame__screen {
@@ -161,38 +180,38 @@
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+  scroll-margin-top: calc(var(--header-height, 72px) + 12px);
 }
 
-.store-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.store-link {
+  display: inline-block;
   min-height: 44px;
-  padding: 0 20px;
-  border-radius: 10px;
-  background: var(--md-on-surface);
-  color: var(--md-surface);
-  font-size: 0.875rem;
-  font-weight: 600;
+  min-width: 44px;
+  line-height: 0;
+  border-radius: 8px;
   text-decoration: none;
-  border: none;
 }
 
-.store-badge:hover {
-  opacity: 0.9;
-  color: var(--md-surface);
+.store-link:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 3px;
 }
 
-.store-badge.is-disabled {
-  opacity: 0.45;
+.store-link--disabled {
   pointer-events: none;
   cursor: default;
+  opacity: 0.72;
 }
 
-.store-badge--play {
-  background: var(--md-surface-container-highest);
-  color: var(--md-on-surface);
-  border: 1px solid var(--md-outline-variant);
+.store-link:not(.store-link--disabled):hover {
+  opacity: 0.88;
+}
+
+.store-badge-img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
 }
 
 .feature-band {
