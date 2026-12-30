@@ -64,7 +64,7 @@ Location is used **while the app is active** (foreground). The current app versi
 If sharing fails, check **Settings → Locate Us → Location** and try again.
 
 ![Start sharing](../assets/images/screenshots/light/op-02-start-sharing.png)  
-![Sharing active](../assets/images/screenshots/light/op-04-sharing-active.png)
+![Sharing active](../assets/images/screenshots/light/op-03-sharing-active.png)
 
 ---
 

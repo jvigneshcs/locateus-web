@@ -69,7 +69,7 @@ def header_html(depth: int, active: str, minimal: bool = False) -> str:
         return f"""<header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__brand" href="{p}index.html">
-        <img class="site-header__logo" src="{p}assets/images/logo.png" width="36" height="36" alt="">
+        <img class="site-header__logo" src="{p}assets/images/logo.svg" width="36" height="36" alt="">
         Locate Us
       </a>
       <div class="site-header__controls">{theme_controls()}</div>
@@ -78,7 +78,7 @@ def header_html(depth: int, active: str, minimal: bool = False) -> str:
     return f"""<header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__brand" href="{p}index.html">
-        <img class="site-header__logo" src="{p}assets/images/logo.png" width="36" height="36" alt="">
+        <img class="site-header__logo" src="{p}assets/images/logo.svg" width="36" height="36" alt="">
         Locate Us
       </a>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
@@ -140,7 +140,7 @@ def shell(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{description}">
   <title>{page_title}</title>
-  <link rel="icon" href="{p}assets/images/logo.png" type="image/svg+xml">
+  <link rel="icon" href="{p}assets/images/logo.svg" type="image/svg+xml">
   {font}
   {css}</head>
 <body class="{body_class}">
@@ -398,7 +398,7 @@ def guide_body_op(depth: int) -> str:
           <li><h3 id="start-sharing">Start sharing</h3>
             {screenshot_figure(shots, "op-02-start-sharing.png", "Start sharing location")}</li>
           <li><h3 id="sharing-active">Sharing active</h3>
-            {screenshot_figure(shots, "op-04-sharing-active.png", "Sharing active")}</li>
+            {screenshot_figure(shots, "op-03-sharing-active.png", "Sharing active")}</li>
         </ol>
         <div class="notice"><strong>Privacy:</strong> While sharing, your precise GPS is visible to other users.</div>
         <p><a href="{p}terms.html">Terms</a> · <a href="{p}privacy.html">Privacy</a></p>"""

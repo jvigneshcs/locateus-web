@@ -4,7 +4,7 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
 
-  var SCALE_MIN = 0.94;
+  var SCALE_MIN = 0.86;
   var SCALE_MAX = 1.03;
   var frames = [];
 
